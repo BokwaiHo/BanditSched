@@ -1,0 +1,45 @@
+# BANDITSCHED default configuration
+# All hyperparameters follow the paper's defaults
+
+# --- Model ---
+model_name: "Qwen/Qwen2.5-3B"
+learning_rate: 1.0e-6
+warmup_steps: 20
+total_steps: 400
+
+# --- GRPO ---
+batch_size: 128            # B: prompts per gradient step
+group_size: 16             # G: rollouts per prompt
+max_gen_length: 8192
+clip_low: 0.2              # ε_l (DAPO decoupled)
+clip_high: 0.28            # ε_h (DAPO decoupled)
+
+# --- Bandit ---
+window_size: 50            # W: sliding window for posterior
+regularization: 1.0        # λ: Bayesian regression regularization
+
+# --- Context features ---
+embed_dim: 64              # d_e: reasoning-pattern embedding dim
+ema_coeff: 0.3             # η_p: pass-rate EMA coefficient
+
+# --- Composite reward ---
+alpha: 0.5                 # advantage weight
+beta: 0.3                  # edge-of-competence weight
+gamma: 0.2                 # diversity weight
+pass_rate_low: 0.2         # p_l: lower edge threshold
+pass_rate_high: 0.8        # p_h: upper edge threshold
+
+# --- Frontier probing ---
+probe_interval: 10         # K: steps between probes
+probe_batch_size: 8        # B_probe: problems per probe
+similarity_threshold: 0.7  # τ_sim: cosine similarity threshold
+
+# --- Paths ---
+dataset_path: "data/dapo_math_17k.jsonl"
+embedding_path: "embeddings/qwen25_3b_math.pt"
+output_dir: "checkpoints/banditsched"
+log_dir: "logs"
+
+# --- Hardware ---
+num_gpus: 8
+seed: 42

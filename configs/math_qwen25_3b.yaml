@@ -1,0 +1,35 @@
+# BANDITSCHED config for Qwen2.5-3B on MATH
+
+model_name: "Qwen/Qwen2.5-3B"
+learning_rate: 1.0e-6
+warmup_steps: 20
+total_steps: 400
+
+batch_size: 128
+group_size: 16
+max_gen_length: 8192
+clip_low: 0.2
+clip_high: 0.28
+
+window_size: 50
+regularization: 1.0
+embed_dim: 64
+ema_coeff: 0.3
+
+alpha: 0.5
+beta: 0.3
+gamma: 0.2
+pass_rate_low: 0.2
+pass_rate_high: 0.8
+
+probe_interval: 10
+probe_batch_size: 8
+similarity_threshold: 0.7
+
+dataset_path: "data/dapo_math_17k.jsonl"
+embedding_path: "embeddings/qwen25_3b_math.pt"
+output_dir: "checkpoints/banditsched_qwen25_3b_math"
+log_dir: "logs/qwen25_3b_math"
+
+num_gpus: 8
+seed: 42
